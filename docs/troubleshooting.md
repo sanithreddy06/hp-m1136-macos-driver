@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with `sh scripts/diagnose.sh` in the project folder. It reads system and queue state without printing. Review output privately before sharing.
+In the extracted source and tools folder, double-click **Diagnose M1136.command** or run `sh scripts/diagnose.sh`. It reads system and queue state without printing. Review output privately before sharing.
 
 | Symptom | Check |
 | --- | --- |

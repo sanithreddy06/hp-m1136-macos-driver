@@ -1,15 +1,15 @@
-## Install without Terminal
+## HP LaserJet Pro M1136 MFP · USB printing
 
-Download **[M1136-1.1.0-arm64.pkg](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.0/M1136-1.1.0-arm64.pkg)**. This community installer is for **new installations** on Apple Silicon with macOS 27.2 through 27.x.
+**[Download the Apple Silicon installer](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.1/M1136-1.1.1-arm64.pkg)** · [Source and tools ZIP](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.1/hp-m1136-macos-driver-1.1.1-arm64.zip) · [SHA-256 checksums](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.1/SHA256SUMS)
 
-1. Connect exactly one HP LaserJet Pro M1136 MFP over USB and turn it on.
-2. Double-click the package. Follow Apple Installer and authorize installation with an administrator account.
+Version 1.1.1 adds double-click diagnostic and uninstall shortcuts to the ZIP. The filter and PPD are unchanged. If you already print successfully, skip installation.
+
+**The package is unsigned and unnotarized.** If macOS blocks it, keep Gatekeeper and SIP enabled. Review the [source build option](https://github.com/sanithreddy06/hp-m1136-macos-driver/blob/v1.1.1/docs/installation.md#build-from-source) or stop.
+
+1. Connect one powered M1136 over USB and load A4 paper.
+2. Double-click the PKG. If allowed by macOS, authorize installation to add the local queue.
 3. Open a PDF in Preview, press Command + P and select HP LaserJet Pro M1136 MFP.
 
-**Unsigned and unnotarized.** macOS may block this download. If so, stop and consult [Apple's security guidance](https://support.apple.com/en-us/102445). Keep system protections enabled. The ZIP includes the source build option.
+Physical test on a MacBook Air M5 with macOS 27.2.1 covered A4 at 600 dpi, Normal and Dark. US Letter and Toner Save were software-tested. Installation and removal were simulated. A fresh Mac installation remains unverified. Printing only.
 
-Already printing? Skip this update. The filter and PPD are identical to 1.0.0. The installer refuses existing installations and does not migrate queues.
-
-The original driver was physically tested on a MacBook Air M5 running macOS 27.2.1. Apple Installer's existing-installation refusal was verified. Fresh installation and failure recovery were simulated, not tested on a clean Mac. Printing only. Independent of HP and Apple.
-
-[Installation](https://github.com/sanithreddy06/hp-m1136-macos-driver/blob/v1.1.0/docs/installation.md) · [Recovery](https://github.com/sanithreddy06/hp-m1136-macos-driver/blob/v1.1.0/docs/recovery.md)
+[Help](https://github.com/sanithreddy06/hp-m1136-macos-driver/blob/v1.1.1/docs/troubleshooting.md) · [Removal](https://github.com/sanithreddy06/hp-m1136-macos-driver/blob/v1.1.1/docs/recovery.md)

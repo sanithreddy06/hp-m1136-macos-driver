@@ -1,39 +1,40 @@
-# HP LaserJet Pro M1136 MFP printing on macOS
+# HP LaserJet Pro M1136 MFP for macOS
 
-A community USB print driver for Apple Silicon. Print from Preview and other Mac apps using **Command + P**. This project is independent of HP and Apple.
+Print over USB from Preview and other Mac apps using **Command + P**. This community driver is independent of HP and Apple.
 
-**Tested hardware** — HP LaserJet Pro M1136 MFP on a MacBook Air M5 running macOS 27.2.1 (26B131). The included ARM64 filter and printer definition are byte-for-byte copies of the physically tested pair. The installer has been simulated, but a fresh Mac installation has not been verified.
+**[Download the Apple Silicon installer](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.1/M1136-1.1.1-arm64.pkg)** · [Source and tools](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.1/hp-m1136-macos-driver-1.1.1-arm64.zip) · [Checksums](releases/SHA256SUMS) · [Release notes](CHANGELOG.md)
 
-## Install without Terminal
+## Before you install
 
-Download **[M1136-1.1.0-arm64.pkg](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.0/M1136-1.1.0-arm64.pkg)**. This community installer is for **new installations** on Apple Silicon with macOS 27.2 through 27.x.
+- **Already printing?** Keep your current setup. Version 1.1.1 uses the same filter and printer definition as 1.0.0. The installer stops if it finds an existing M1136 installation.
+- **Tested setup** — HP LaserJet Pro M1136 MFP, MacBook Air M5, macOS 27.2.1 (26B131). Other Apple Silicon Macs and macOS versions are unverified.
+- **Unsigned package** — The installer is unsigned and unnotarized. Gatekeeper rejected it in a local security assessment. If macOS blocks the download, stop. Keep Gatekeeper and SIP enabled. See [Apple’s guidance](https://support.apple.com/en-us/102445) and the [reviewed source build procedure](docs/installation.md#build-from-source).
 
-1. Connect exactly one HP LaserJet Pro M1136 MFP over USB and turn it on.
-2. Double-click the package. Follow Apple Installer and authorize installation with an administrator account.
-3. Open a PDF in Preview, press Command + P and select HP LaserJet Pro M1136 MFP.
+## Print your first page
 
-**Unsigned and unnotarized.** macOS may block this download. If so, stop and consult [Apple's security guidance](https://support.apple.com/en-us/102445). Keep system protections enabled. The ZIP includes the source build option.
+1. Turn on one M1136, connect it by USB and load A4 paper. Connect it **before** running the installer so macOS can identify the printer.
+2. Double-click **M1136-1.1.1-arm64.pkg**. If macOS permits installation, follow the prompts and authorize the new filter and local printer queue with an administrator account.
+3. Open a PDF in Preview and press **Command + P**. Select **HP LaserJet Pro M1136 MFP**. Check the paper size, then print one page.
 
-Already printing? Skip this update. The filter and PPD are identical to 1.0.0. The installer refuses existing installations and does not migrate queues.
+If the printer is missing, check the USB connection and [troubleshooting guide](docs/troubleshooting.md). Do not reset the printing system.
 
-[Source and tools ZIP](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.0/hp-m1136-macos-driver-1.1.0-arm64.zip) · [SHA-256 checksums](releases/SHA256SUMS)
-
-## What works
+## What has been tested
 
 | Feature | Evidence |
 | --- | --- |
-| USB, grayscale, 600 × 600 dpi, A4 | Physical output confirmed |
-| Text, two-page PDF, Normal and Dark | Three clear pages confirmed by the owner |
-| Letter and Toner Save | Software conversion tested only |
-| New installation and removal | Simulated with temporary files and mock CUPS commands |
-| Scanning, wireless printing, Intel | Outside this release |
+| USB printing, A4, grayscale, 600 × 600 dpi | Physically verified on the M5 setup above |
+| Normal text and Dark two-page PDF | Three clear pages confirmed |
+| US Letter and Toner Save (Draft) | Software conversion only |
+| Installation and removal | Simulated with temporary files and mock CUPS commands. No clean-Mac installation verified |
 
-The installer accepts macOS 27.2 through 27.x on Apple Silicon. Only 27.2.1 was physically tested. Future CUPS versions may remove PPD support.
+The installer allows Apple Silicon on macOS 27.2 through 27.x. Intel and other macOS releases are outside its scope. Scanning is a separate experimental project and is excluded from this release.
 
-## Help and maintenance
+## Diagnostics and removal
 
-- [Installation and builds](docs/installation.md) · [Compatibility](docs/compatibility.md) · [Troubleshooting](docs/troubleshooting.md)
-- [Uninstall and recovery](docs/recovery.md) · [How it works](docs/architecture.md) · [Release notes](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [GPL v2](LICENSE) · [Attribution](NOTICE)
+Extract the **Source and tools** ZIP and keep its folder intact. **Diagnose M1136.command** checks the printer without printing. **Uninstall M1136.command** asks for confirmation and requires a matching installation receipt. Both open Terminal. [Read the removal safeguards](docs/recovery.md).
 
-To inspect the setup, run `sh scripts/diagnose.sh`. To remove only a receipt-backed installation, run `sh scripts/uninstall.sh` and confirm when prompted.
+## Technical references
+
+[Install and build](docs/installation.md) · [Compatibility](docs/compatibility.md) · [How printing works](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+Includes the OpenPrinting foo2zjs XQX encoder and JBIG-KIT. See [GNU GPL v2](LICENSE) and [upstream attribution](NOTICE).

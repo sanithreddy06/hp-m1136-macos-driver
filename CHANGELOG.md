@@ -1,5 +1,9 @@
 # Release history
 
+## 1.1.1 — 2026-12-22
+
+Adds Finder shortcuts for the diagnostic and guarded removal scripts. Clarifies setup, compatibility and the unsigned package limitation. The filter, PPD, encoder, USB detection and installation logic are unchanged. No upgrade is needed for a working queue.
+
 ## 1.1.0 — 2026-12-22
 
 Adds a double-click macOS Installer package for fresh USB installations. No filter or PPD changes. Existing installations are protected. The package is unsigned and unnotarized. Tested package expansion, checksums, real Installer conflict detection and simulated setup and rollback. Installation on a separate clean Mac remains unverified.

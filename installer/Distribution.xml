@@ -26,5 +26,5 @@
   <choice id="printer" title="M1136 USB printing" visible="false" start_selected="true">
     <pkg-ref id="io.github.sanithreddy06.m1136.print"/>
   </choice>
-  <pkg-ref id="io.github.sanithreddy06.m1136.print" version="1.1.0" onConclusion="none">#Printer.pkg</pkg-ref>
+  <pkg-ref id="io.github.sanithreddy06.m1136.print" version="1.1.1" onConclusion="none">#Printer.pkg</pkg-ref>
 </installer-gui-script>

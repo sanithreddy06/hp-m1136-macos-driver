@@ -1,9 +1,9 @@
-"""Create the 1.1.0 ZIP from a reviewed Git index without host metadata."""
+"""Create the 1.1.1 ZIP from a reviewed Git index without host metadata."""
 from pathlib import Path
 import hashlib, subprocess, zipfile
 import os
 os.chdir(Path(__file__).resolve().parents[1])
-name = 'hp-m1136-macos-driver-1.1.0-arm64'
+name = 'hp-m1136-macos-driver-1.1.1-arm64'
 target = Path('releases') / (name + '.zip')
 target.parent.mkdir(exist_ok=True)
 entries = subprocess.check_output(['git','ls-files','--stage','-z']).decode().split('\0')

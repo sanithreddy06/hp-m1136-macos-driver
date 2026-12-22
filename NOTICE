@@ -1,7 +1,7 @@
-HP LaserJet Pro M1136 MFP community driver | 1.1.0
+HP LaserJet Pro M1136 MFP community driver | 1.1.1
 
 This is an independent project. HP and Apple names identify hardware and software
-compatibility. Neither company sponsors, endorses or supports this project.
+compatibility. Neither company endorses or supports this project.
 
 The combined distribution uses GNU GPL version 2 (GPL-2.0-only). See LICENSE.
 The original terms of individual upstream files remain in effect. The original
@@ -13,7 +13,7 @@ https://github.com/OpenPrinting/foo2zjs/tree/3bab462024694eb292d9f6a9ea8db97c9db
 Unchanged files: src/foo2xqx.c, src/xqx.h, src/jbig.c, src/jbig.h,
 src/jbig_ar.c, src/jbig_ar.h and src/COPYING.
 The encoder derives from Robert Szalai's pbmtozjs and Rick Richardson's work.
-foo2xqx.c specifies GPL-2.0-or-later. The project-wide GPL v2 grant in
+foo2xqx.c specifies GPL-2.0-or-later. The project-wide GPL v2 license in
 src/COPYING covers the accompanying protocol header. The upstream change to
 JBIG MX=0 is already present. No local patch was applied to upstream files.
 
