@@ -1,0 +1,18 @@
+#include <font.defs>
+#include <media.defs>
+DriverType custom
+Manufacturer "HP"
+ModelName "LaserJet Pro M1136 MFP"
+PCFileName "m1136.ppd"
+Version 1.0
+Throughput 18
+Filter application/vnd.cups-raster 0 /Library/Printers/M1136/rastertoxqx
+HWMargins 10.56 10.08 10.56 10.08
+*MediaSize A4
+MediaSize Letter
+*ColorModel Gray k chunky 0
+*Resolution - 8 0 0 0 "600dpi/600 DPI"
+Option "M1136Quality/Print Quality" PickOne AnySetup 10
+*Choice "Normal/Normal" ""
+Choice "Draft/Toner Save" ""
+Choice "Dark/Dark" ""

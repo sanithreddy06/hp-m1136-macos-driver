@@ -1,0 +1,31 @@
+name: Publish checked ARM64 package
+on:
+  push:
+    tags:
+      - v1.0.0
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'sanithreddy06/hp-m1136-macos-driver'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch tagged public source
+        run: |
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Reproduce and verify the reviewed package
+        run: |
+          python3 scripts/package.py
+          cd releases
+          sha256sum -c SHA256SUMS
+      - name: Publish the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "HP M1136 USB printing for Apple Silicon · 1.0.0" \
+            --notes-file releases/notes.md releases/*.zip releases/SHA256SUMS
