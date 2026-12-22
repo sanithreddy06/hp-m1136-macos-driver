@@ -2,7 +2,7 @@ name: Publish checked ARM64 package
 on:
   push:
     tags:
-      - v1.0.0
+      - v1.1.0
 permissions:
   contents: write
 jobs:
@@ -26,6 +26,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.0 --verify-tag --repo "$GITHUB_REPOSITORY" \
-            --title "HP M1136 USB printing for Apple Silicon · 1.0.0" \
-            --notes-file releases/notes.md releases/*.zip releases/SHA256SUMS
+          gh release create v1.1.0 --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "HP M1136 USB printing for Apple Silicon · 1.1.0" \
+            --notes-file releases/notes.md releases/M1136-1.1.0-arm64.pkg releases/*.zip releases/SHA256SUMS

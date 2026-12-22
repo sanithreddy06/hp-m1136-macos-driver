@@ -1,0 +1,53 @@
+#!/bin/sh
+# Run only from macOS Installer. No payload files are copied before preflight.
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+cd "$(dirname "$0")"
+. ./common.sh
+[ "$(id -u)" = 0 ] && [ "${3:-}" = / ] || fail 'Install on the running system only.'
+[ "$(sysctl -n hw.optional.arm64)" = 1 ] || fail 'Apple Silicon required.'
+case "$(sw_vers -productVersion)" in
+ 27.0|27.0.*|27.1|27.1.*) fail 'macOS 27.2 or later in the 27 series required.' ;;
+ 27.*) ;;
+ *) fail 'Unsupported macOS version.' ;;
+esac
+preflight
+for tool in lpinfo cupstestppd codesign; do command -v "$tool" >/dev/null || fail "Missing $tool."; done
+[ -x /usr/libexec/cups/backend/usb ] && [ -x /usr/libexec/cups/filter/cgpdftoraster ] || fail 'Apple USB or raster backend missing.'
+check_queue() {
+ if exists "$ppd" || lpstat -p "$queue" >/dev/null 2>&1; then fail 'HP_M1136 already exists. Refusing to replace it.'; fi
+}
+check_queue
+if exists "$dir"; then fail 'Existing M1136 files. Stopping.'; fi
+expected=8407353cf668f2a8d427763f662a8ead0ebe7a4369daa278ab5df5f5a3c0e8bd
+modelhash=13609e79d10fab13fb1fda79f0cd3324b30aa82a1e01b2a84a9b3d0679f06af4
+[ "$(hash rastertoxqx)" = "$expected" ] && [ "$(hash m1136.ppd)" = "$modelhash" ] || fail 'Package integrity check failed.'
+codesign --verify ./rastertoxqx
+devices=$(lpinfo -v) || fail 'USB discovery failed.'
+uri=$(printf '%s\n' "$devices" | awk '$1=="direct" && tolower($2) ~ /^usb:\/\/(hewlett-packard|hp)\/hp%20laserjet%20(professional|pro)%20m1136%20mfp(\?|$)/ {print $2}')
+[ "$(printf '%s\n' "$uri" | grep -c '^usb://')" = 1 ] || fail 'Power on and connect exactly one USB M1136 before installing.'
+check_queue
+umask 022
+mkdir -m 755 "$dir" || fail 'Cannot create a new M1136 directory.'
+# Roll back only files we just created, and only before queue registration.
+cleanup() {
+ rm -f "$filter" "$receipt"
+ rmdir "$dir" || :
+}
+trap cleanup EXIT
+install -o root -g wheel -m 755 ./rastertoxqx "$filter"
+[ "$(hash "$filter")" = "$expected" ] && [ "$(stat -f '%Su:%Sg:%Lp' "$filter")" = root:wheel:755 ] || fail 'Filter verification failed.'
+cupstestppd ./m1136.ppd
+printf '%s\n%s\npending\n' "$expected" "$modelhash" > "$receipt"
+check_queue
+trap - EXIT
+if ! lpadmin -p "$queue" -E -v "$uri" -D 'HP LaserJet Pro M1136 MFP' -P "$PWD/m1136.ppd" -o printer-is-shared=false; then
+ if ! exists "$ppd" && ! lpstat -p "$queue" >/dev/null 2>&1 && lpstat -r | grep -q 'scheduler is running'; then cleanup; fi
+ fail 'CUPS registration failed. Check Printers & Scanners before retrying.'
+fi
+identity=$(uuid)
+[ -n "$identity" ] && [ "$(hash "$ppd")" = "$modelhash" ] || fail 'Queue identity or PPD mismatch. See recovery instructions.'
+printf '%s\n%s\n%s\n' "$expected" "$modelhash" "$identity" > "$receipt"
+lpstat -a "$queue" | grep -q '^HP_M1136 accepting' || fail 'Queue is not accepting jobs.'
+lpoptions -p "$queue" -l | grep -q M1136Quality || fail 'Driver options unavailable.'
+echo 'M1136 local print queue ready.'

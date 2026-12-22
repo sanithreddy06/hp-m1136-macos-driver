@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>M1136 USB Print Driver</title>
+  <welcome file="Welcome.html"/>
+  <license file="License.txt"/>
+  <conclusion file="Conclusion.html"/>
+  <options customize="never" hostArchitectures="arm64" require-scripts="true" rootVolumeOnly="true"/>
+  <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+  <installation-check script="checkMac()"/>
+  <script><![CDATA[
+    function checkMac() {
+      var version = system.version.ProductVersion;
+      var problem = "";
+      if (system.compareVersions(version,"27.2") < 0 || system.compareVersions(version,"28.0") >= 0)
+        problem = "This release requires Apple Silicon and macOS 27.2 through 27.x.";
+      else if (system.files.fileExistsAtPath("/Library/Printers/M1136") ||
+               system.files.fileExistsAtPath("/etc/cups/ppd/HP_M1136.ppd"))
+        problem = "An M1136 installation already exists. Keep your working setup. No changes were made.";
+      if (!problem) return true;
+      my.result.type = "Fatal";
+      my.result.message = problem;
+      return false;
+    }
+  ]]></script>
+  <choices-outline><line choice="printer"/></choices-outline>
+  <choice id="printer" title="M1136 USB printing" visible="false" start_selected="true">
+    <pkg-ref id="io.github.sanithreddy06.m1136.print"/>
+  </choice>
+  <pkg-ref id="io.github.sanithreddy06.m1136.print" version="1.1.0" onConclusion="none">#Printer.pkg</pkg-ref>
+</installer-gui-script>

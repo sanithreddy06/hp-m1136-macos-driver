@@ -4,20 +4,19 @@ A community USB print driver for Apple Silicon. Print from Preview and other Mac
 
 **Tested hardware** — HP LaserJet Pro M1136 MFP on a MacBook Air M5 running macOS 27.2.1 (26B131). The included ARM64 filter and printer definition are byte-for-byte copies of the physically tested pair. The installer has been simulated, but a fresh Mac installation has not been verified.
 
-## Install version 1.0.0
+## Install without Terminal
 
-1. [Download the ARM64 ZIP](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.0.0/hp-m1136-macos-driver-1.0.0-arm64.zip) and compare its [SHA-256](releases/SHA256SUMS). Double-click the ZIP to extract it.
-2. Power on the printer, connect it by USB and load A4 paper. Disconnect any second M1136.
-3. Open Terminal, type `cd ` with a trailing space, drag the extracted folder into Terminal and press Return. Run the following command.
+Download **[M1136-1.1.0-arm64.pkg](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.0/M1136-1.1.0-arm64.pkg)**. This community installer is for **new installations** on Apple Silicon with macOS 27.2 through 27.x.
 
-```sh
-sh scripts/install.sh
-```
+1. Connect exactly one HP LaserJet Pro M1136 MFP over USB and turn it on.
+2. Double-click the package. Follow Apple Installer and authorize installation with an administrator account.
+3. Open a PDF in Preview, press Command + P and select HP LaserJet Pro M1136 MFP.
 
-4. Review the administrator prompt. The script needs permission to install a root-owned filter and removal receipt. It creates a local, unshared **HP_M1136** queue. It stops if a queue, PPD or driver directory already exists.
-5. Open a PDF, press **Command + P**, select **HP LaserJet Pro M1136 MFP**, check paper size and print one page.
+**Unsigned and unnotarized.** macOS may block this download. If so, stop and consult [Apple's security guidance](https://support.apple.com/en-us/102445). Keep system protections enabled. The ZIP includes the source build option.
 
-The prebuilt filter needs no compiler. It has an ad hoc signature and is not Developer ID signed or notarized. If macOS blocks it, leave security protections enabled and see the [source build instructions](docs/installation.md).
+Already printing? Skip this update. The filter and PPD are identical to 1.0.0. The installer refuses existing installations and does not migrate queues.
+
+[Source and tools ZIP](https://github.com/sanithreddy06/hp-m1136-macos-driver/releases/download/v1.1.0/hp-m1136-macos-driver-1.1.0-arm64.zip) · [SHA-256 checksums](releases/SHA256SUMS)
 
 ## What works
 

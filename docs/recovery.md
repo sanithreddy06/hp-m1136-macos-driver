@@ -1,6 +1,6 @@
 # Removal and recovery
 
-Finish all pending jobs and stop sending new ones. From the extracted project folder run `sh scripts/uninstall.sh`. Type REMOVE only after reviewing the prompt. Administrator privileges remove the two project files. The script checks the root-owned receipt, filter digest, queue UUID, PPD digest and other printer definitions. It refuses changed installations and pending jobs. It removes the queue through CUPS and uses rmdir only on an empty project directory.
+For a PKG installation, download and extract the matching ARM64 ZIP to obtain the removal script. The PKG uses the same community-v1 receipt as the ZIP. Finish all pending jobs and stop sending new ones. From the extracted project folder run `sh scripts/uninstall.sh`. Type REMOVE only after reviewing the prompt. Administrator privileges remove the two project files. The script checks the root-owned receipt, filter digest, queue UUID, PPD digest and other printer definitions. It refuses changed installations and pending jobs. It removes the queue through CUPS and uses rmdir only on an empty project directory.
 
 A legacy or manually installed HP_M1136 queue has no receipt. Leave it in place. Do not delete another installation to make the installer pass.
 
